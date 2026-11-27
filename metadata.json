@@ -1,0 +1,6 @@
+{
+  "name": "FurniMek",
+  "description": "Design custom Scandinavian-inspired furniture in interactive 3D, get real-time BDT pricing, and commission verified furniture makers across Bangladesh with milestone escrow protection.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

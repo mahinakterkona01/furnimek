@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-tertiary": "#ffffff", "outline": "#747878", "secondary-container": "#febb90", "on-primary-fixed": "#1c1b1b", "inverse-surface": "#33302a", "surface-container-low": "#faf3e9", "inverse-on-surface": "#f7f0e6", "on-primary-fixed-variant": "#474746", "on-tertiary-fixed-variant": "#2f4d40", "surface-dim": "#e0d9d0", "on-error-container": "#93000a", "outline-variant": "#c4c7c7", "tertiary-container": "#012116", "on-secondary": "#ffffff", "on-primary-container": "#858383", "tertiary-fixed-dim": "#adcebd", "surface-container-high": "#eee7de", "tertiary-fixed": "#c8ead8", "surface-container": "#f4ede3", "error-container": "#ffdad6", "surface": "#fff8f1", "secondary-fixed-dim": "#fbb88e", "on-background": "#1e1b16", "background": "#fff8f1", "secondary": "#855230", "on-surface-variant": "#444748", "tertiary": "#000000", "secondary-fixed": "#ffdbc7", "on-tertiary-container": "#6b8b7b", "surface-tint": "#5f5e5e", "primary-fixed": "#e5e2e1", "on-surface": "#1e1b16", "surface-bright": "#fff8f1", "on-secondary-fixed": "#311300", "on-primary": "#ffffff", "primary": "#000000", "inverse-primary": "#c8c6c5", "surface-container-lowest": "#ffffff", "error": "#ba1a1a", "primary-container": "#1c1b1b", "surface-container-highest": "#e8e1d8", "on-secondary-fixed-variant": "#693b1b", "on-error": "#ffffff", "primary-fixed-dim": "#c8c6c5", "on-secondary-container": "#794827", "on-tertiary-fixed": "#012116", "surface-variant": "#e8e1d8" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "space-xl": "2.5rem", "space-lg": "1.5rem", "space-sm": "0.5rem", "gutter-mobile": "1rem", "margin-mobile": "1rem", "space-xs": "0.25rem", "gutter": "1.5rem", "space-md": "1rem", "margin": "3rem" }, "fontFamily": { "body-sm": ["Inter"], "display": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "body-lg": ["Inter"], "title": ["Inter"], "headline-md": ["Plus Jakarta Sans"], "body-md": ["Inter"], "label-caps": ["Inter"], "headline-lg-mobile": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "technical-data": ["Inter"], "display-mobile": ["Plus Jakarta Sans"], "price-lg": ["Plus Jakarta Sans"] }, "fontSize": { "body-sm": ["12px", {"lineHeight": "18px", "fontWeight": "400"}], "display": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600"}], "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "500"}], "body-lg": ["16px", {"lineHeight": "26px", "fontWeight": "400"}], "title": ["16px", {"lineHeight": "24px", "fontWeight": "600"}], "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "500"}], "body-md": ["14px", {"lineHeight": "22px", "fontWeight": "400"}], "label-caps": ["11px", {"lineHeight": "16px", "letterSpacing": "0.06em", "fontWeight": "600"}], "headline-lg-mobile": ["26px", {"lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "600"}], "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "600"}], "technical-data": ["13px", {"lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "500"}], "display-mobile": ["34px", {"lineHeight": "42px", "letterSpacing": "-0.015em", "fontWeight": "600"}], "price-lg": ["24px", {"lineHeight": "30px", "letterSpacing": "-0.02em", "fontWeight": "700"}] } } } };</script><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#fff8f1;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.03)] pt-safe"><div class="h-16 px-gutter-mobile flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><img alt="FurniMek Logo" class="h-8 w-auto object-contain flex-shrink-0" src="https://lh3.googleusercontent.com/aida/ALJJyrCk_n95xOdoYdpQJfrriIT4iEWD-tgQ3qcwaT0rdhq7mYTuoLdNOui_jsayEESYpV3Sia9arVLlJiWo-De8G6o7JJqpxdT5KNx_iqlUKhym1HVlA5Y920r_LhlR7ya5N5H3oYRJt4yU4A9ocToMjO7E-Mp10_5DPAB9cB-4pZVDSSB4v6xhON9NX9tzUdO5hDLqaiHyNBArEfn8dVmprEzcqcsIPFZDn3KrNpnsoWup"/><div class="flex flex-col min-w-0"><span class="font-headline-sm text-headline-sm text-primary tracking-tight font-bold truncate">FurniMek</span><span class="font-label-caps text-label-caps text-secondary uppercase tracking-widest truncate">Catalog</span></div></div><div class="flex items-center gap-space-xs"><button aria-label="Language Toggle" class="min-h-[44px] px-2 flex items-center justify-center font-technical-data text-technical-data text-on-surface-variant hover:text-primary transition-colors" type="button"><span class="text-primary font-semibold">EN</span><span class="text-outline-variant mx-1">|</span><span class="text-on-surface-variant">বাংলা</span></button><button aria-label="Search" class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-on-surface-variant hover:text-primary transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">search</span></button><button aria-label="Role Switcher" class="min-h-[44px] px-2.5 py-1.5 flex items-center gap-1 rounded-lg bg-surface-container-high text-primary hover:bg-surface-container-highest transition-colors" type="button"><span class="material-symbols-outlined text-[16px] text-secondary">swap_horiz</span><span class="font-technical-data text-technical-data font-medium">Client</span></button><div class="min-w-[44px] min-h-[44px] flex items-center justify-center ml-0.5"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-1 ring-secondary/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMpuEudKV6Idbl7pMNSLFXuswMVNeNvHpJ_9YMPtAnCY9VXQK8mpg2Awa7EbtFlKdKsd1t4eFQFKKnoaj3Z7jN5CvvGxDOvD18a1M1zQmTmEGVj5hrdxDDgXoYDomgwWbgjfoyd7GKyhkX_vOUsQ5YqplXA0rbAYmgho9eEr8gp3G0f-58YLQuPFbbFgOkmqJUUS9bT79lvWsMewKb8euIBBJxBwwMq8Fen5KCmwnO"/></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-24 bg-surface min-h-screen"><div class="flex flex-col w-full pb-10">
+<!-- Top Banner / AI Generator Teaser -->
+<section class="px-gutter-mobile pt-space-sm pb-space-xs">
+<div class="relative overflow-hidden rounded-xl bg-surface-container-high p-space-md shadow-sm">
+<div class="absolute -right-6 -bottom-6 w-32 h-32 rounded-full bg-secondary-container/30 blur-2xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-surface-container-lowest shadow-sm">
+<span class="material-symbols-outlined text-[14px] text-secondary">auto_awesome</span>
+<span class="font-label-caps text-label-caps text-on-surface uppercase tracking-wider">FurniMek AI Studio</span>
+</div>
+<span class="font-technical-data text-technical-data text-secondary font-medium">Bespoke 3D Engine</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold tracking-tight">Turn an inspiration photo into a buildable 3D design</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Upload any Pinterest or magazine image. Our AI extracts joinery, spec dims &amp; assigns a local verified master woodworker.</p>
+</div>
+<div class="flex items-center gap-space-sm pt-1">
+<button class="flex-1 min-h-[44px] px-3.5 py-2.5 rounded-lg bg-primary text-on-primary font-technical-data text-technical-data font-semibold flex items-center justify-center gap-2 shadow-sm active:scale-95 transition-transform" id="uploadTriggerBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">add_photo_alternate</span>
+<span>Upload Photo • AI Analyze</span>
+</button>
+<button aria-label="Camera Scan" class="min-w-[44px] min-h-[44px] rounded-lg bg-surface-container-lowest text-on-surface flex items-center justify-center shadow-sm active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[20px]">photo_camera</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Filter Ribbon & Dynamic Controls -->
+<section class="sticky top-16 z-30 bg-surface/95 backdrop-blur-md pt-space-xs pb-space-sm px-gutter-mobile shadow-[0_4px_12px_rgba(0,0,0,0.02)]">
+<!-- Search / Count Bar -->
+<div class="flex items-center justify-between gap-space-sm mb-space-xs">
+<div class="flex items-baseline gap-1.5">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">Atelier Catalog</span>
+<span class="font-technical-data text-technical-data text-on-surface-variant">(6 pieces)</span>
+</div>
+<!-- Customizable Only Toggle -->
+<label class="flex items-center gap-2 cursor-pointer select-none bg-surface-container-low px-2.5 py-1.5 rounded-full shadow-sm">
+<span class="font-label-caps text-label-caps uppercase text-secondary font-semibold">3D Parametric Only</span>
+<div class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" id="customToggle" type="checkbox"/>
+<div class="w-8 h-4 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-surface peer-checked:bg-primary after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-on-tertiary after:rounded-full after:h-3 after:w-3.5 after:transition-all"></div>
+</div>
+</label>
+</div>
+<!-- Scrollable Room Tabs -->
+<div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
+<button class="filter-room-btn px-3 py-1.5 rounded-lg bg-primary text-on-primary font-technical-data text-technical-data font-medium whitespace-nowrap shadow-sm">All Rooms</button>
+<button class="filter-room-btn px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface font-technical-data text-technical-data whitespace-nowrap hover:bg-surface-container-highest transition-colors">Living</button>
+<button class="filter-room-btn px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface font-technical-data text-technical-data whitespace-nowrap hover:bg-surface-container-highest transition-colors">Bedroom</button>
+<button class="filter-room-btn px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface font-technical-data text-technical-data whitespace-nowrap hover:bg-surface-container-highest transition-colors">Dining</button>
+<button class="filter-room-btn px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface font-technical-data text-technical-data whitespace-nowrap hover:bg-surface-container-highest transition-colors">Office</button>
+</div>
+<!-- Secondary Micro Filter Badges (Category & Material Quick Pills) -->
+<div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1.5">
+<div class="flex items-center gap-1 px-2.5 py-1 rounded-md bg-surface-container text-on-surface-variant font-label-caps text-label-caps whitespace-nowrap shadow-sm">
+<span class="material-symbols-outlined text-[13px] text-secondary">tune</span>
+<span>Price: ৳15k – ৳120k+</span>
+</div>
+<div class="flex items-center gap-1 px-2.5 py-1 rounded-md bg-surface-container text-on-surface-variant font-label-caps text-label-caps whitespace-nowrap shadow-sm">
+<span class="w-2 h-2 rounded-full bg-[#8C5835]"></span>
+<span>Burma Teak</span>
+</div>
+<div class="flex items-center gap-1 px-2.5 py-1 rounded-md bg-surface-container text-on-surface-variant font-label-caps text-label-caps whitespace-nowrap shadow-sm">
+<span class="w-2 h-2 rounded-full bg-[#4A3B32]"></span>
+<span>Solid Walnut</span>
+</div>
+<div class="flex items-center gap-1 px-2.5 py-1 rounded-md bg-surface-container text-on-surface-variant font-label-caps text-label-caps whitespace-nowrap shadow-sm">
+<span class="w-2 h-2 rounded-full bg-[#E5DFD7]"></span>
+<span>Bouclé</span>
+</div>
+<div class="flex items-center gap-1 px-2.5 py-1 rounded-md bg-surface-container text-on-surface-variant font-label-caps text-label-caps whitespace-nowrap shadow-sm">
+<span>Nordic / Minimal</span>
+</div>
+</div>
+</section>
+<!-- Product Catalog List -->
+<section class="flex flex-col gap-space-md px-gutter-mobile pt-space-xs">
+<!-- Card 1: Slatted Teak Wardrobe -->
+<article class="product-item flex flex-col bg-surface-container-lowest rounded-xl p-space-md shadow-sm relative overflow-hidden" data-room="bedroom">
+<div class="relative w-full aspect-[4/3] rounded-lg overflow-hidden bg-surface-container-high mb-space-sm">
+<img class="w-full h-full object-cover" data-alt="Minimalist modern Scandinavian wardrobe crafted from rich Burma teak with clean vertical slatted folding doors, standing in a serene sunlit Nordic bedroom with herringbone wood floor and warm clay architectural shadows, professional interior photography, 8k resolution" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCX5ny5zwT-DVDrjYthWIsm3w2MLeEuE_Ry7oqQ7i8aoUyn8AgSqw5-nY8PA54IFpNVweRxq-FqmHXjaco104OcDdG0l_-mtc0dRncEJ5nh2RfxtS-InZZK_JSUEeSv-CnGGOxhuc0Eld2KXhL1zfycFVPa1TK1HGsZKJxNGwm1t2X2rB5NEd22B32ijh5ka_gDTLscDGuqu7gMRshiqJ6S3idUSpo37CiLQ73wY-Xx"/>
+<!-- Badges on Image -->
+<div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded-full bg-primary/90 text-on-primary font-label-caps text-label-caps backdrop-blur-sm flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[12px] text-secondary-fixed">view_in_ar</span>
+            Customizable 3D
+          </span>
+<span class="px-2 py-0.5 rounded-full bg-surface/90 text-secondary font-label-caps text-label-caps backdrop-blur-sm font-semibold shadow-sm">
+            Burma Teak
+          </span>
+</div>
+<button aria-label="Favorite item" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-surface/85 backdrop-blur-md flex items-center justify-center text-on-surface hover:text-error transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+<!-- Dynamic Spec Tag Overlay -->
+<div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-surface/90 backdrop-blur-md shadow-sm">
+<div class="flex items-center gap-1 font-technical-data text-technical-data text-on-surface">
+<span class="material-symbols-outlined text-[14px] text-secondary">straighten</span>
+<span>W: 160–240 cm • D: 60 cm</span>
+</div>
+<div class="flex items-center gap-1 font-technical-data text-technical-data text-secondary font-semibold">
+<span class="material-symbols-outlined text-[13px] text-secondary-container" style="font-variation-settings: 'FILL' 1;">star</span>
+<span>4.9 (42)</span>
+</div>
+</div>
+</div>
+<!-- Card Content -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-start justify-between gap-space-sm">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold tracking-tight">Nordic Slatted Teak Wardrobe</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Louvered sliding doors with concealed brass mortise joinery.</p>
+</div>
+</div>
+<!-- Spec Badges Row -->
+<div class="flex items-center gap-2 py-1">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-caps text-label-caps">Est. 14 Days</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-caps text-label-caps">Dhaka Artisan Hub</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-caps text-label-caps">Lifetime Joinery Warranty</span>
+</div>
+<!-- Pricing & Primary CTA -->
+<div class="flex items-center justify-between pt-space-xs mt-1">
+<div>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Starting from</span>
+<div class="font-price-lg text-price-lg text-primary tracking-tight font-bold">৳42,000</div>
+</div>
+<button class="min-h-[44px] px-4 py-2 rounded-lg bg-primary text-on-primary font-technical-data text-technical-data font-semibold flex items-center gap-1.5 shadow-sm active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">view_in_ar</span>
+<span>Customize in 3D</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 2: Kyoto Minimalist Low Bed -->
+<article class="product-item flex flex-col bg-surface-container-lowest rounded-xl p-space-md shadow-sm relative overflow-hidden" data-room="bedroom">
+<div class="relative w-full aspect-[4/3] rounded-lg overflow-hidden bg-surface-container-high mb-space-sm">
+<img class="w-full h-full object-cover" data-alt="Japandi low-profile platform bed with integrated floating cantilevered nightstands in light solid white oak, textured linen bedding, soft morning daylight, architectural Japanese woodworking joinery, calm wabi-sabi room render" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBya_E3RvOAFeBhRuX1UrFtwtvn2SUFfJP4YBhDWD0HPNkGLrXl4n7gMlvAk0YxdVpHnvHvvQjZI_IQm_i8-pds7WG8Bk2FVOSdcREAWLJKt1Hd1A2A3_GBsQBmswTANsx-_x_WqrNUj4lWaKds4iZRB_2XpCtcLEX161OorzhorXTkBTL9ws-2B8jaJ9Dzgm-8LT-CJ5CAMtq6GwDRSwWIzXRGAJCz-tspRxLpRmY5"/>
+<div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded-full bg-primary/90 text-on-primary font-label-caps text-label-caps backdrop-blur-sm flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[12px] text-secondary-fixed">view_in_ar</span>
+            3D Ready
+          </span>
+<span class="px-2 py-0.5 rounded-full bg-surface/90 text-secondary font-label-caps text-label-caps backdrop-blur-sm font-semibold shadow-sm">
+            Solid White Oak
+          </span>
+</div>
+<button aria-label="Favorite item" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-surface/85 backdrop-blur-md flex items-center justify-center text-on-surface hover:text-error transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+<div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-surface/90 backdrop-blur-md shadow-sm">
+<div class="flex items-center gap-1 font-technical-data text-technical-data text-on-surface">
+<span class="material-symbols-outlined text-[14px] text-secondary">straighten</span>
+<span>King / Queen • Low 18 cm deck</span>
+</div>
+<div class="flex items-center gap-1 font-technical-data text-technical-data text-secondary font-semibold">
+<span class="material-symbols-outlined text-[13px] text-secondary-container" style="font-variation-settings: 'FILL' 1;">star</span>
+<span>4.9 (68)</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold tracking-tight">Kyoto Minimalist Low Bed</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Includes dual floating nightstands with concealed cable runs.</p>
+</div>
+<div class="flex items-center gap-2 py-1">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-caps text-label-caps">Est. 10 Days</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-caps text-label-caps">Zero-Hardware Joinery</span>
+</div>
+<div class="flex items-center justify-between pt-space-xs mt-1">
+<div>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Starting from</span>
+<div class="font-price-lg text-price-lg text-primary tracking-tight font-bold">৳34,500</div>
+</div>
+<button class="min-h-[44px] px-4 py-2 rounded-lg bg-primary text-on-primary font-technical-data text-technical-data font-semibold flex items-center gap-1.5 shadow-sm active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">view_in_ar</span>
+<span>Customize in 3D</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 3: Komorebi L-Shape Boucle Sofa -->
+<article class="product-item flex flex-col bg-surface-container-lowest rounded-xl p-space-md shadow-sm relative overflow-hidden" data-room="living">
+<div class="relative w-full aspect-[4/3] rounded-lg overflow-hidden bg-surface-container-high mb-space-sm">
+<img class="w-full h-full object-cover" data-alt="Chic organic curved 3-seater modular sofa upholstered in ivory bouclé textile with exposed dark walnut timber base rail, warm architectural living room interior with soft shadows and travertine coffee table, Scandinavian luxury design" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoXq50xEu-6v6WOco_NX73unqOjX09oXsxr8-YmSWa7Jc2vzjmUYNBTOg8qizymuDQnTTMEdxVb6uRWSyrTfpPUnWWUelplIsFoCIjFjcHtuDKIN2X0Fy2hzJLSpkZ2wJJKaPsRxl4W1uerOcXfISgfxZGAlEriB_AOMWLIVsyxUBSTbdAQCIEOVPZLylI0t-ociJeHwk3RKvvsrwN0Dj-zT7Llmsujx7OgcllbivK"/>
+<div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded-full bg-primary/90 text-on-primary font-label-caps text-label-caps backdrop-blur-sm flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[12px] text-secondary-fixed">view_in_ar</span>
+            Modular Config
+          </span>
+<span class="px-2 py-0.5 rounded-full bg-surface/90 text-secondary font-label-caps text-label-caps backdrop-blur-sm font-semibold shadow-sm">
+            Belgian Bouclé
+          </span>
+</div>
+<button aria-label="Favorite item" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-surface/85 backdrop-blur-md flex items-center justify-center text-on-surface hover:text-error transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+<div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-surface/90 backdrop-blur-md shadow-sm">
+<div class="flex items-center gap-1 font-technical-data text-technical-data text-on-surface">
+<span class="material-symbols-outlined text-[14px] text-secondary">straighten</span>
+<span>Length: 210–300 cm modular</span>
+</div>
+<div class="flex items-center gap-1 font-technical-data text-technical-data text-secondary font-semibold">
+<span class="material-symbols-outlined text-[13px] text-secondary-container" style="font-variation-settings: 'FILL' 1;">star</span>
+<span>4.9 (53)</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold tracking-tight">Komorebi 3-Seater Bouclé Sofa</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Modular arm &amp; chaise configurations with high-density ergonomic latex foam.</p>
+</div>
+<div class="flex items-center gap-2 py-1">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-caps text-label-caps">Est. 12 Days</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-caps text-label-caps">Water-repellent Bouclé</span>
+</div>
+<div class="flex items-center justify-between pt-space-xs mt-1">
+<div>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Starting from</span>
+<div class="font-price-lg text-price-lg text-primary tracking-tight font-bold">৳56,000</div>
+</div>
+<button class="min-h-[44px] px-4 py-2 rounded-lg bg-primary text-on-primary font-technical-data text-technical-data font-semibold flex items-center gap-1.5 shadow-sm active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">view_in_ar</span>
+<span>Customize in 3D</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 4: Aethel Walnut Extendable Table -->
+<article class="product-item flex flex-col bg-surface-container-lowest rounded-xl p-space-md shadow-sm relative overflow-hidden" data-room="dining">
+<div class="relative w-full aspect-[4/3] rounded-lg overflow-hidden bg-surface-container-high mb-space-sm">
+<img class="w-full h-full object-cover" data-alt="Architectural solid American walnut extendable dining table with chamfered edge profile and sculptural cross trestle base, styled in an open plan dining area with warm timber accents and linen drapery, studio lit architectural photograph" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDT3_fgDPairpnlXPDOYjManWigm1rXdKK4UtlMHjZr1qMpwOn2zR_Ln7BK1tUkl_cFKRRloOe787GiNuTcwwxs2bvIqnTmuJciMzX0BfXHtC_rBhXfYwr8bR2U2HeO7dMc2OPVCdBAllExD7KFVgrqxzjb95JPu9F8lSYlESk_lBe5OJ5m3h6IW6XBTlMaI9vFtoaaW_0Wf3QOgGlnTmEhN6XO7Kvgd_h4rlR_XOVM"/>
+<div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded-full bg-primary/90 text-on-primary font-label-caps text-label-caps backdrop-blur-sm flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[12px] text-secondary-fixed">view_in_ar</span>
+            Extendable Gear
+          </span>
+<span class="px-2 py-0.5 rounded-full bg-surface/90 text-secondary font-label-caps text-label-caps backdrop-blur-sm font-semibold shadow-sm">
+            Solid Walnut
+          </span>
+</div>
+<button aria-label="Favorite item" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-surface/85 backdrop-blur-md flex items-center justify-center text-on-surface hover:text-error transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+<div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-surface/90 backdrop-blur-md shadow-sm">
+<div class="flex items-center gap-1 font-technical-data text-technical-data text-on-surface">
+<span class="material-symbols-outlined text-[14px] text-secondary">straighten</span>
+<span>6 to 8 Seater (180–260 cm)</span>
+</div>
+<div class="flex items-center gap-1 font-technical-data text-technical-data text-secondary font-semibold">
+<span class="material-symbols-outlined text-[13px] text-secondary-container" style="font-variation-settings: 'FILL' 1;">star</span>
+<span>4.9 (39)</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold tracking-tight">Aethel Walnut Extendable Table</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Smooth butter-glide aluminum extension rail with book-matched timber grain.</p>
+</div>
+<div class="flex items-center gap-2 py-1">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-caps text-label-caps">Est. 16 Days</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-caps text-label-caps">Hand-rubbed Hardwax Finish</span>
+</div>
+<div class="flex items-center justify-between pt-space-xs mt-1">
+<div>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Starting from</span>
+<div class="font-price-lg text-price-lg text-primary tracking-tight font-bold">৳48,000</div>
+</div>
+<button class="min-h-[44px] px-4 py-2 rounded-lg bg-primary text-on-primary font-technical-data text-technical-data font-semibold flex items-center gap-1.5 shadow-sm active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">view_in_ar</span>
+<span>Customize in 3D</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 5: ErgoCraft Solid Oak Desk -->
+<article class="product-item flex flex-col bg-surface-container-lowest rounded-xl p-space-md shadow-sm relative overflow-hidden" data-room="office">
+<div class="relative w-full aspect-[4/3] rounded-lg overflow-hidden bg-surface-container-high mb-space-sm">
+<img class="w-full h-full object-cover" data-alt="Ergonomic minimalist executive desk in matte natural white oak, featuring magnetic cable concealment channel, subtle chamfer edge, and slim soft-close drawer, photographed in modern Nordic home workspace" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVP_hKZ3EXaTwFRf1Ci2yKysoAUG84C4p4vvCsH1NUKELmioqSETRcdiD1y1h19Fvnud8NT8MUZGc3Bw7IbTO6rjzCDFovhtPSyUQOg4VDgjZJVcLuttsid_9XSEieldMKzrd3MbGQ_Lk8u8Qx1aSz-FMAl3h8O68fuVlgOFCk7Ibvzpa31f7salk4ralv-l7-qPDdxUII4eE1ar0e_SFQlbE0-cphgZ01M-1yf5XK"/>
+<div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded-full bg-primary/90 text-on-primary font-label-caps text-label-caps backdrop-blur-sm flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[12px] text-secondary-fixed">view_in_ar</span>
+            Smart Dims
+          </span>
+<span class="px-2 py-0.5 rounded-full bg-surface/90 text-secondary font-label-caps text-label-caps backdrop-blur-sm font-semibold shadow-sm">
+            Solid Oak
+          </span>
+</div>
+<button aria-label="Favorite item" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-surface/85 backdrop-blur-md flex items-center justify-center text-on-surface hover:text-error transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+<div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-surface/90 backdrop-blur-md shadow-sm">
+<div class="flex items-center gap-1 font-technical-data text-technical-data text-on-surface">
+<span class="material-symbols-outlined text-[14px] text-secondary">straighten</span>
+<span>W: 120–180 cm • D: 70 cm</span>
+</div>
+<div class="flex items-center gap-1 font-technical-data text-technical-data text-secondary font-semibold">
+<span class="material-symbols-outlined text-[13px] text-secondary-container" style="font-variation-settings: 'FILL' 1;">star</span>
+<span>4.9 (31)</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold tracking-tight">ErgoCraft Oak Office Desk</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Built-in magnetic timber cable trunking with flush dual AC grommets.</p>
+</div>
+<div class="flex items-center gap-2 py-1">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-caps text-label-caps">Est. 8 Days</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-caps text-label-caps">Dual Monitor Ready</span>
+</div>
+<div class="flex items-center justify-between pt-space-xs mt-1">
+<div>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Starting from</span>
+<div class="font-price-lg text-price-lg text-primary tracking-tight font-bold">৳29,500</div>
+</div>
+<button class="min-h-[44px] px-4 py-2 rounded-lg bg-primary text-on-primary font-technical-data text-technical-data font-semibold flex items-center gap-1.5 shadow-sm active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">view_in_ar</span>
+<span>Customize in 3D</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 6: ArchiForm Fluted Sideboard -->
+<article class="product-item flex flex-col bg-surface-container-lowest rounded-xl p-space-md shadow-sm relative overflow-hidden" data-room="living">
+<div class="relative w-full aspect-[4/3] rounded-lg overflow-hidden bg-surface-container-high mb-space-sm">
+<img class="w-full h-full object-cover" data-alt="Refined contemporary low TV console credenza with precision fluted tamboured sliding front slats in smoked ash wood, blackened steel hairpin sled base, minimalist neutral architectural setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFaKAj6zQgvQ5ZxO0Eo0E7XabnWkYmNoGdwP3_8Pbnqi-IQxc6KqZunRMHK7_4eC6EDUro_ZG_pK0HvuLzCeY-LdW2mA9bPkUE5VRh9dKWKFibD8LE3-5BhJE9HQ-OeclfnTwnyLN76NoX_gq8Tilf9vWbXLuRbEhnk5C7jU8LcgsRxe8uCV6PgjBH90q53lhBf7ZqT6Edb3IzvINRPC7TJ3EqlcO5WqAJPNdtKqMc"/>
+<div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded-full bg-primary/90 text-on-primary font-label-caps text-label-caps backdrop-blur-sm flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[12px] text-secondary-fixed">view_in_ar</span>
+            Custom Doors
+          </span>
+<span class="px-2 py-0.5 rounded-full bg-surface/90 text-secondary font-label-caps text-label-caps backdrop-blur-sm font-semibold shadow-sm">
+            Smoked Ash
+          </span>
+</div>
+<button aria-label="Favorite item" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-surface/85 backdrop-blur-md flex items-center justify-center text-on-surface hover:text-error transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+<div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-surface/90 backdrop-blur-md shadow-sm">
+<div class="flex items-center gap-1 font-technical-data text-technical-data text-on-surface">
+<span class="material-symbols-outlined text-[14px] text-secondary">straighten</span>
+<span>W: 180–220 cm • H: 50 cm</span>
+</div>
+<div class="flex items-center gap-1 font-technical-data text-technical-data text-secondary font-semibold">
+<span class="material-symbols-outlined text-[13px] text-secondary-container" style="font-variation-settings: 'FILL' 1;">star</span>
+<span>4.9 (24)</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold tracking-tight">ArchiForm Fluted Sideboard / Console</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Acoustic perforated back panel with bespoke fluted tamboured door options.</p>
+</div>
+<div class="flex items-center gap-2 py-1">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-caps text-label-caps">Est. 11 Days</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-caps text-label-caps">Blackened Steel Sled</span>
+</div>
+<div class="flex items-center justify-between pt-space-xs mt-1">
+<div>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Starting from</span>
+<div class="font-price-lg text-price-lg text-primary tracking-tight font-bold">৳24,000</div>
+</div>
+<button class="min-h-[44px] px-4 py-2 rounded-lg bg-primary text-on-primary font-technical-data text-technical-data font-semibold flex items-center gap-1.5 shadow-sm active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">view_in_ar</span>
+<span>Customize in 3D</span>
+</button>
+</div>
+</div>
+</article>
+</section>
+<!-- Artisan Trust Stamp / Dhaka Guild Badge -->
+<section class="px-gutter-mobile mt-space-lg">
+<div class="flex items-center gap-space-sm p-space-md rounded-xl bg-surface-container-low shadow-sm">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center flex-shrink-0 text-secondary">
+<span class="material-symbols-outlined text-[20px]">verified</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title text-title text-on-surface font-semibold">100% Certified Master Guild Woodworkers</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">All furniture pieces undergo 18-point humidity-tolerance and structural mortise inspection before delivery.</span>
+</div>
+</div>
+</section>
+<!-- Interactive AI Photo Upload Modal Preview (Client-side interactive state) -->
+<div class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden flex items-end sm:items-center justify-center p-4" id="aiUploadModal">
+<div class="w-full max-w-md bg-surface rounded-2xl p-space-lg shadow-2xl flex flex-col gap-space-md animate-in fade-in slide-in-from-bottom duration-200">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[22px]">auto_awesome</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Photo to 3D Spec</h3>
+</div>
+<button aria-label="Close modal" class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface" id="closeModalBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<div class="border-2 border-dashed rounded-xl p-space-lg flex flex-col items-center justify-center text-center gap-2 bg-surface-container-low border-outline-variant">
+<span class="material-symbols-outlined text-[36px] text-secondary">cloud_upload</span>
+<p class="font-title text-title text-on-surface">Drag &amp; drop reference photo</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Supports Pinterest screenshots, room sketches, or architect PDF renders</p>
+<label class="mt-2 min-h-[44px] px-4 py-2 rounded-lg bg-primary text-on-primary font-technical-data text-technical-data font-semibold cursor-pointer shadow-sm">
+          Select from device
+          <input accept="image/*" class="hidden" type="file"/>
+</label>
+</div>
+<div class="flex flex-col gap-1.5 bg-surface-container-high p-space-sm rounded-lg">
+<div class="flex items-center justify-between text-on-surface font-technical-data text-technical-data">
+<span>AI Dimensional Extraction</span>
+<span class="text-secondary font-semibold">Active</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Our computer vision estimates exact length, material volume, and connects with carpenters within Dhaka &amp; Chittagong.</p>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // Simple Room Filter Interaction
+  const roomButtons = document.querySelectorAll('.filter-room-btn');
+  const productCards = document.querySelectorAll('.product-item');
+
+  roomButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      roomButtons.forEach(b => {
+        b.classList.remove('bg-primary', 'text-on-primary');
+        b.classList.add('bg-surface-container-high', 'text-on-surface');
+      });
+      btn.classList.add('bg-primary', 'text-on-primary');
+      btn.classList.remove('bg-surface-container-high', 'text-on-surface');
+
+      const roomText = btn.textContent.trim().toLowerCase();
+      productCards.forEach(card => {
+        const cardRoom = card.getAttribute('data-room');
+        if (roomText === 'all rooms' || cardRoom === roomText) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
+  });
+
+  // AI Upload Modal Interactions
+  const uploadBtn = document.getElementById('uploadTriggerBtn');
+  const modal = document.getElementById('aiUploadModal');
+  const closeModalBtn = document.getElementById('closeModalBtn');
+
+  if (uploadBtn && modal && closeModalBtn) {
+    uploadBtn.addEventListener('click', () => {
+      modal.classList.remove('hidden');
+    });
+
+    closeModalBtn.addEventListener('click', () => {
+      modal.classList.add('hidden');
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.classList.add('hidden');
+      }
+    });
+  }
+
+  // Favorite Heart Toggle Micro-delight
+  const favBtns = document.querySelectorAll('button[aria-label="Favorite item"]');
+  favBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const icon = btn.querySelector('.material-symbols-outlined');
+      const isFilled = icon.getAttribute('style') && icon.getAttribute('style').includes('FILL');
+      if (isFilled) {
+        icon.removeAttribute('style');
+        btn.classList.remove('text-error');
+      } else {
+        icon.setAttribute('style', "font-variation-settings: 'FILL' 1;");
+        btn.classList.add('text-error');
+      }
+    });
+  });
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(26,26,26,0.04)]" data-active-classes="text-secondary font-semibold"><div class="flex justify-around items-center h-16 px-space-xs max-w-lg mx-auto"><a class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[44px] px-1 text-on-surface-variant hover:text-primary transition-colors group" data-path="home" href="#"><span class="material-symbols-outlined text-[22px] transition-transform group-active:scale-95">cottage</span><span class="font-label-caps text-label-caps text-[10px] tracking-normal">Home</span></a><a aria-current="page" class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[44px] px-1 transition-colors group text-secondary font-semibold" data-path="catalog" href="#"><span class="material-symbols-outlined text-[22px] transition-transform group-active:scale-95">chair</span><span class="font-label-caps text-label-caps text-[10px] tracking-normal">Catalog</span></a><a class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[44px] px-1 text-on-surface-variant hover:text-primary transition-colors group" data-path="3d-studio" href="#"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-surface shadow-[0_2px_8px_rgba(0,0,0,0.15)] mb-0.5 transition-transform group-active:scale-95"><span class="material-symbols-outlined text-[18px]">view_in_ar</span></div><span class="font-label-caps text-label-caps text-[10px] tracking-normal">3D Studio</span></a><a class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[44px] px-1 text-on-surface-variant hover:text-primary transition-colors group" data-path="makers" href="#"><span class="material-symbols-outlined text-[22px] transition-transform group-active:scale-95">carpenter</span><span class="font-label-caps text-label-caps text-[10px] tracking-normal">Makers</span></a><a class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[44px] px-1 text-on-surface-variant hover:text-primary transition-colors group" data-path="orders" href="#"><span class="material-symbols-outlined text-[22px] transition-transform group-active:scale-95">inventory_2</span><span class="font-label-caps text-label-caps text-[10px] tracking-normal">Orders</span></a></div></nav></body></html>
