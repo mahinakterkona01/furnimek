@@ -2,7 +2,11 @@ import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { MATERIAL_OPTIONS } from '../data/furnimekData';
+import {
+  MATERIAL_OPTIONS,
+  resolveFurnitureTitle,
+} from '../data/furnimekData';
+import { useI18n } from '../i18n/LanguageContext';
 import { FurnitureCategory, MaterialOption, StudioConfig } from '../types';
 
 export type CameraPreset = 'iso' | 'front' | 'side' | 'top';
@@ -459,6 +463,127 @@ function buildFurnitureGroup(
     return { group, centerHeight: H * 0.52 };
   }
 
+  if (cat === 'bookshelf') {
+    const legH = 0.12;
+    const bodyH = H - legH;
+    const shelfCount = Math.max(3, Math.min(7, config.modules.shelvesCount || 5));
+
+    // Tapered frame legs
+    const lx = W / 2 - 0.08;
+    const lz = D / 2 - 0.06;
+    [
+      [-lx, -lz],
+      [lx, -lz],
+      [-lx, lz],
+      [lx, lz],
+    ].forEach(([px, pz]) => {
+      addCyl(0.022, 0.016, legH, px, legH / 2, pz, obsidianMat);
+    });
+
+    // Side stiles + thin architectural back panel
+    addBox(t, bodyH, D, -W / 2 + t / 2, legH + bodyH / 2, 0, woodMat);
+    addBox(t, bodyH, D, W / 2 - t / 2, legH + bodyH / 2, 0, woodMat);
+    addBox(W - t * 2, bodyH, 0.014, 0, legH + bodyH / 2, -D / 2 + 0.007, accentWoodMat);
+
+    // Shelves + alternating architectural vertical cubby dividers
+    for (let s = 0; s < shelfCount; s++) {
+      const ratio = s / (shelfCount - 1);
+      const sy = legH + t / 2 + ratio * (bodyH - t);
+      addBox(W - t * 2, 0.028, D, 0, sy, 0, woodMat);
+
+      if (s < shelfCount - 1) {
+        const nextSy = legH + t / 2 + ((s + 1) / (shelfCount - 1)) * (bodyH - t);
+        const tierH = nextSy - sy - 0.028;
+        const divX = (s % 2 === 0 ? -1 : 1) * W * 0.16;
+        addBox(0.022, tierH, D - 0.03, divX, sy + tierH / 2 + 0.014, 0, accentWoodMat);
+      }
+    }
+
+    // Optional warm LED upper cove
+    if (config.modules.led) {
+      addBox(W - 0.12, 0.01, 0.016, 0, H - t - 0.015, D / 2 - 0.05, ledMat, group, false);
+    }
+
+    // Optional lower drawer compartment
+    if (config.modules.drawers) {
+      const lowerH = (bodyH - t) / (shelfCount - 1) - 0.03;
+      addBox(
+        W - t * 2 - 0.02,
+        lowerH,
+        D - 0.04,
+        0,
+        legH + t + lowerH / 2,
+        doorOpenFactor * 0.14,
+        linenMat
+      );
+      addBox(0.14, 0.014, 0.018, 0, legH + t + lowerH / 2, D / 2 + doorOpenFactor * 0.14, brassMat);
+    }
+
+    return { group, centerHeight: H * 0.5 };
+  }
+
+  if (cat === 'cabinet') {
+    const legH = 0.14;
+    const bodyH = H - legH;
+    const doors = Math.max(2, Math.min(4, config.modules.doorsCount || 2));
+
+    // Recessed solid plinth legs
+    const lx = W / 2 - 0.09;
+    const lz = D / 2 - 0.07;
+    [
+      [-lx, -lz],
+      [lx, -lz],
+      [-lx, lz],
+      [lx, lz],
+    ].forEach(([px, pz]) => {
+      addCyl(0.024, 0.018, legH, px, legH / 2, pz, obsidianMat);
+    });
+
+    // Outer carcass
+    addBox(W, t, D, 0, legH + t / 2, 0, woodMat);
+    addBox(W, t, D, 0, H - t / 2, 0, woodMat);
+    addBox(t, bodyH - t * 2, D, -W / 2 + t / 2, legH + bodyH / 2, 0, woodMat);
+    addBox(t, bodyH - t * 2, D, W / 2 - t / 2, legH + bodyH / 2, 0, woodMat);
+    addBox(W - t * 2, bodyH - t * 2, 0.016, 0, legH + bodyH / 2, -D / 2 + 0.008, accentWoodMat);
+
+    // Internal shelves
+    const shelves = Math.max(2, Math.min(5, config.modules.shelvesCount || 3));
+    for (let s = 1; s < shelves; s++) {
+      const sy = legH + (s / shelves) * bodyH;
+      addBox(W - t * 2, 0.022, D - 0.06, 0, sy, -0.01, accentWoodMat);
+    }
+
+    // Swinging cabinet doors
+    const innerW = W - t * 2;
+    const doorW = innerW / doors - 0.006;
+    const doorH = bodyH - t * 2 - 0.008;
+    for (let d = 0; d < doors; d++) {
+      const isLeft = d < doors / 2;
+      const startX = -innerW / 2 + d * (innerW / doors);
+      const pivot = new THREE.Group();
+      pivot.position.set(isLeft ? startX : startX + doorW, legH + bodyH / 2, D / 2 + 0.002);
+      pivot.rotation.y = isLeft ? -doorOpenFactor * 1.1 : doorOpenFactor * 1.1;
+      addBox(doorW, doorH, 0.022, isLeft ? doorW / 2 : -doorW / 2, 0, 0, woodMat, pivot);
+      addBox(
+        0.014,
+        0.18,
+        0.018,
+        isLeft ? doorW - 0.035 : -doorW + 0.035,
+        0.05,
+        0.018,
+        brassMat,
+        pivot
+      );
+      group.add(pivot);
+    }
+
+    if (config.modules.led) {
+      addBox(W - 0.14, 0.012, 0.018, 0, H - t - 0.012, D / 2 - 0.08, ledMat, group, false);
+    }
+
+    return { group, centerHeight: H * 0.5 };
+  }
+
   // Sideboard / Fluted Console
   const legH = 0.18;
   const bodyH = H - legH;
@@ -497,6 +622,20 @@ export const FurnitureViewport3D: React.FC<FurnitureViewport3DProps> = ({
 }) => {
   const mountRef = useRef<HTMLDivElement | null>(null);
   const [webglError, setWebglError] = useState(false);
+  const { lang, t, formatNumber } = useI18n();
+
+  const viewportLabels = {
+    aria: t('studio.viewportAria'),
+    title: resolveFurnitureTitle(config.title, lang, config.titleLocalized),
+    w: t('studio.dimW'),
+    h: t('studio.dimH'),
+    d: t('studio.dimD'),
+    cm: t('common.cm'),
+    clearanceOk: t('studio.clearanceOk'),
+    widthStr: formatNumber(config.width),
+    heightStr: formatNumber(config.height),
+    depthStr: formatNumber(config.depth),
+  };
 
   // Mutable refs so scene persists without re-mounting WebGLRenderer
   const configRef = useRef(config);
@@ -955,6 +1094,9 @@ export const FurnitureViewport3D: React.FC<FurnitureViewport3DProps> = ({
     config.modules.hangingRod,
     config.modules.led,
     config.modules.mirror,
+    config.modules.doorsCount,
+    config.modules.shelvesCount,
+    config.modules.drawersCount,
     config.doorsOpen,
   ]);
 
@@ -986,7 +1128,7 @@ export const FurnitureViewport3D: React.FC<FurnitureViewport3DProps> = ({
       <div
         ref={mountRef}
         className="w-full h-full cursor-grab active:cursor-grabbing"
-        aria-label="Interactive 3D Furniture Studio Canvas"
+        aria-label={viewportLabels.aria}
       />
 
       {/* Fallback if WebGL unavailable */}
@@ -995,9 +1137,13 @@ export const FurnitureViewport3D: React.FC<FurnitureViewport3DProps> = ({
           <span className="material-symbols-outlined text-[40px] text-[#855230] mb-2">
             view_in_ar
           </span>
-          <p className="text-sm font-semibold text-[#1e1b16]">{config.title}</p>
+          <p className="text-sm font-semibold text-[#1e1b16]">
+            {viewportLabels.title}
+          </p>
           <p className="text-xs font-mono text-[#444748] mt-1">
-            W {config.width} × H {config.height} × D {config.depth} cm
+            {viewportLabels.w} {viewportLabels.widthStr} × {viewportLabels.h}{' '}
+            {viewportLabels.heightStr} × {viewportLabels.d}{' '}
+            {viewportLabels.depthStr} {viewportLabels.cm}
           </p>
         </div>
       )}
@@ -1009,7 +1155,7 @@ export const FurnitureViewport3D: React.FC<FurnitureViewport3DProps> = ({
             <span className="h-2 w-px bg-[#747878]" />
             <div className="h-px bg-[#c4c7c7] flex-1 mx-1 relative flex items-center justify-center">
               <span className="bg-[#eee7de] px-2 py-0.5 rounded font-mono text-[11px] font-semibold text-[#1e1b16] shadow-xs tabular-nums">
-                W: {config.width} cm
+                {viewportLabels.w}: {viewportLabels.widthStr} {viewportLabels.cm}
               </span>
             </div>
             <span className="h-2 w-px bg-[#747878]" />
@@ -1019,7 +1165,7 @@ export const FurnitureViewport3D: React.FC<FurnitureViewport3DProps> = ({
             <span className="w-2 h-px bg-[#747878]" />
             <div className="w-px bg-[#c4c7c7] flex-1 my-1 relative flex items-center justify-center">
               <span className="bg-[#eee7de] px-1.5 py-0.5 rounded font-mono text-[11px] font-semibold text-[#1e1b16] shadow-xs rotate-90 origin-center whitespace-nowrap tabular-nums">
-                H: {config.height} cm
+                {viewportLabels.h}: {viewportLabels.heightStr} {viewportLabels.cm}
               </span>
             </div>
             <span className="w-2 h-px bg-[#747878]" />
@@ -1027,7 +1173,8 @@ export const FurnitureViewport3D: React.FC<FurnitureViewport3DProps> = ({
 
           <div className="mb-10 ml-1">
             <span className="inline-flex items-center gap-1.5 bg-[#eee7de]/95 px-2 py-0.5 rounded font-mono text-[11px] font-semibold text-[#444748] shadow-xs tabular-nums">
-              D: {config.depth} cm · Clearance OK
+              {viewportLabels.d}: {viewportLabels.depthStr} {viewportLabels.cm} ·{' '}
+              {viewportLabels.clearanceOk}
             </span>
           </div>
         </div>

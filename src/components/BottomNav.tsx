@@ -1,33 +1,42 @@
 import React from 'react';
-import { COPY } from '../data/furnimekData';
-import { AppTab, Language } from '../types';
+import { useI18n } from '../i18n/LanguageContext';
+import { AppTab, UserRole } from '../types';
 
 interface BottomNavProps {
   activeTab: AppTab;
   onNavigate: (tab: AppTab) => void;
-  lang: Language;
   orderCount: number;
+  role: UserRole;
+  signedIn: boolean;
 }
 
 export const BottomNav: React.FC<BottomNavProps> = ({
   activeTab,
   onNavigate,
-  lang,
   orderCount,
+  role,
+  signedIn,
 }) => {
-  const t = COPY[lang];
+  const { t, formatNumber } = useI18n();
+
+  const lastTab: { id: AppTab; label: string; icon: string } =
+    signedIn && role === 'maker'
+      ? { id: 'maker-dashboard', label: t('nav.makerStudio'), icon: 'handyman' }
+      : signedIn && role === 'customer'
+        ? { id: 'orders', label: t('nav.dashboard'), icon: 'inventory_2' }
+        : { id: 'signin', label: t('header.signIn'), icon: 'login' };
 
   const items: { id: AppTab; label: string; icon: string; isCenter?: boolean }[] = [
-    { id: 'home', label: t.navHome, icon: 'cottage' },
-    { id: 'catalog', label: t.navCatalog, icon: 'chair' },
-    { id: '3d-studio', label: t.navStudio, icon: 'view_in_ar', isCenter: true },
-    { id: 'makers', label: t.navMakers, icon: 'carpenter' },
-    { id: 'orders', label: t.navOrders, icon: 'inventory_2' },
+    { id: 'home', label: t('nav.home'), icon: 'cottage' },
+    { id: 'catalog', label: t('nav.catalog'), icon: 'chair' },
+    { id: '3d-studio', label: t('nav.studio'), icon: 'view_in_ar', isCenter: true },
+    { id: 'makers', label: t('nav.makers'), icon: 'carpenter' },
+    lastTab,
   ];
 
   return (
     <nav
-      aria-label="Mobile navigation"
+      aria-label={t('nav.mobileAria')}
       className="md:hidden fixed bottom-0 left-0 right-0 z-50 pb-safe bg-[#fff8f1]/95 border-t border-[#e8e1d8]/80 shadow-[0_-2px_12px_rgba(26,26,26,0.04)]"
     >
       <div className="flex justify-around items-center h-16 px-1 max-w-lg mx-auto">
@@ -76,9 +85,9 @@ export const BottomNav: React.FC<BottomNavProps> = ({
               >
                 {item.icon}
               </span>
-              {item.id === 'orders' && orderCount > 0 && (
+              {(item.id === 'orders' || item.id === 'maker-dashboard') && orderCount > 0 && (
                 <span className="absolute top-1.5 right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-[#855230] text-white text-[10px] font-mono font-semibold flex items-center justify-center tabular-nums">
-                  {orderCount}
+                  {formatNumber(orderCount)}
                 </span>
               )}
               <span className="text-[10px] tracking-normal whitespace-nowrap">

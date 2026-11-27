@@ -55,9 +55,9 @@
   --color-error-container: #ffdad6;
   --color-on-error-container: #93000a;
 
-  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-sans: "DM Sans", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-display: "Plus Jakarta Sans", "Noto Sans Bengali", system-ui, sans-serif;
+  --font-sans: "DM Sans", "Noto Sans Bengali", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Noto Sans Bengali", ui-monospace, monospace;
 }
 
 @layer base {
@@ -108,3 +108,23 @@
     scroll-behavior: auto !important;
   }
 }
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  .furnimek-printable-qr,
+  .furnimek-printable-qr * {
+    visibility: visible !important;
+  }
+  .furnimek-printable-qr {
+    position: fixed !important;
+    inset: 0 !important;
+    margin: auto !important;
+    max-width: 420px !important;
+    height: fit-content !important;
+    box-shadow: none !important;
+    border: 1.5px solid #1e1b16 !important;
+  }
+}
+
